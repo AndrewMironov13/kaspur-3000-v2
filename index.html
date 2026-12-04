@@ -113,14 +113,6 @@
       text-transform: uppercase;
       overflow-wrap: anywhere;
     }
-    .label {
-      margin-bottom: 20px;
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
     .lead { max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; }
     .section-title + .lead { margin-top: 24px; }
     .copy { color: var(--ink-2); }
@@ -195,35 +187,32 @@
       white-space: nowrap;
     }
     .hero-panel {
-      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+      gap: 12px clamp(20px, 3vw, 44px);
       isolation: isolate;
       margin-top: 16px;
-      padding: clamp(28px, 3vw, 44px);
+      padding: clamp(24px, 3vw, 44px);
       border-radius: var(--radius);
       background: var(--lilac);
     }
-    .hero-l { position: relative; z-index: 3; max-width: 49%; }
-    .kick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 500; }
-    .kick b { padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 600; }
+    .hero-l { grid-area: 1 / 1 / 3 / 2; align-self: center; }
     .hero h1 {
-      margin-top: 18px;
-      font: 600 clamp(32px, 3.25vw, 48px)/1.03 var(--sans);
+      font: 600 clamp(40px, 4.6vw, 68px)/1 var(--sans);
       letter-spacing: -.025em;
       text-transform: uppercase;
       overflow-wrap: anywhere;
     }
-    .sub { max-width: 33em; margin-top: 14px; font-size: 17px; color: var(--ink-2); }
-    .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .hero-pack {
-      position: absolute;
+      grid-area: 1 / 2 / 2 / 3;
+      align-self: end;
       z-index: 2;
-      right: 3%;
-      bottom: 76px;
-      width: min(46%, 620px);
-      height: auto;
+      width: 100%;
+      margin-top: clamp(-112px, -7vw, -56px);
       pointer-events: none;
     }
-    .hero-tags { position: absolute; z-index: 3; right: 3%; bottom: 16px; display: flex; gap: 10px; }
+    .hero-tags { grid-area: 2 / 2 / 3 / 3; align-self: end; justify-self: end; display: flex; gap: 10px; }
     .tag {
       display: flex;
       flex-direction: column;
@@ -239,23 +228,11 @@
     .tag:hover { background: var(--lilac-d); }
     .tag b { font-size: 22px; font-weight: 600; line-height: 1; white-space: nowrap; }
     .tag span { font-size: 13px; color: var(--ink-2); }
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .facts li, .facts a { display: flex; align-items: baseline; gap: 6px 12px; color: var(--ink-2); font-size: 15px; line-height: 1.25; }
-    .facts a { text-decoration: none; }
-    .facts b { color: var(--ink); font: 900 36px/.85 var(--display); white-space: nowrap; }
-    .facts a:hover span { text-decoration: underline; }
 
     /* Продукт */
     .offer-copy { grid-column: span 7; align-self: center; }
     .offer-media { position: relative; grid-column: 8 / -1; }
-    .offer-media img, .macro, .plant img { width: 100%; border-radius: var(--image-radius); object-fit: cover; }
+    .offer-media img, .macro { width: 100%; border-radius: var(--image-radius); object-fit: cover; }
     .offer-media img { aspect-ratio: 4 / 5; }
     .offer-media a { position: absolute; bottom: 20px; left: 20px; }
     .offer-media a:hover { background: var(--bg); }
@@ -303,7 +280,7 @@
     /* Характеристики */
     .spec-head { position: sticky; top: 120px; grid-column: span 5; align-self: start; container-type: inline-size; }
     .spec-head .section-title { width: calc(100% + 20px); font-size: min(var(--heading-size), calc((100cqi + 20px) / 9.2)); }
-    .standard { margin: 18px 0 24px; color: var(--ink-2); }
+    .spec-head .section-title + .btn { margin-top: 24px; }
     .macro { aspect-ratio: 16 / 10; margin-top: 28px; }
     .spec-data { grid-column: 6 / -1; }
     .table-panel { padding: 12px clamp(20px, 3vw, 40px); border-radius: var(--radius); background: var(--paper); }
@@ -317,66 +294,43 @@
     tbody th { width: 39%; padding-right: 18px; color: var(--ink-2); font-size: 16px; font-weight: 400; }
     tbody .value { font-size: 20px; font-weight: 600; }
     tbody .method { width: 20%; padding-left: 14px; }
-    .spec-note { margin: 16px 0 0; color: var(--ink-2); font-size: 14px; }
-
     /* Производитель */
-    .about { padding-bottom: var(--section-pad); }
-    .about-box {
-      padding: clamp(32px, 4.5vw, 64px);
-      border-radius: var(--radius);
-      background: var(--lilac);
-    }
-    .about-copy { grid-column: span 7; }
+    .about { margin-bottom: var(--section-pad); background: var(--lilac); }
+    .about-copy { grid-column: span 7; align-self: center; }
     .about-copy .section-title { margin-bottom: 24px; }
+    .about-copy p { color: var(--ink); font-size: 19px; line-height: 1.5; }
     .about-copy p + p { margin-top: 12px; }
-    .year-label { display: block; margin-top: 24px; font-size: 15px; }
-    .year { display: block; font-size: clamp(120px, 16vw, 240px); }
-    .about-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; font-weight: 500; line-height: 1.3; }
+    .about-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; font-size: 17px; font-weight: 500; line-height: 1.3; }
     .about-list li { padding-right: 12px; }
     .about-list li + li { padding-left: 14px; border-left: 1px solid rgba(17,19,22,.18); }
     .about-copy .city { margin-top: 20px; color: var(--ink-2); font-size: 15px; }
-    .plant { position: relative; grid-column: 8 / -1; align-self: center; }
-    .plant img { aspect-ratio: 4 / 3; }
-    .plant figcaption {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.85);
-      font-size: 12px;
-    }
-
-    /* Вопросы */
-    .faq { padding-bottom: var(--section-pad); }
-    .faq .section-title { grid-column: span 4; }
-    .faq-list { grid-column: 5 / -1; border-top: 1px solid var(--line); }
-    details { border-bottom: 1px solid var(--line); }
-    summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-block: 19px;
-      font: 500 21px/1.25 var(--sans);
-      list-style: none;
-      cursor: pointer;
-    }
-    summary::-webkit-details-marker { display: none; }
-    .plus {
+    .about-visual {
+      position: relative;
+      isolation: isolate;
       display: grid;
-      flex: 0 0 36px;
-      place-items: center;
-      height: 36px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      font-size: 24px;
-      font-weight: 400;
-      line-height: 1;
-      transition: transform 200ms ease-out;
+      grid-column: 8 / -1;
+      align-self: center;
+      justify-items: center;
+      padding-top: clamp(48px, 6.5vw, 100px);
     }
-    details[open] .plus { transform: rotate(45deg); }
-    details p { max-width: 40em; padding: 0 10px 24px 0; color: var(--ink-2); }
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 -12px;
+      width: min(75%, 370px);
+      height: 42px;
+      margin-inline: auto;
+      background: radial-gradient(ellipse, rgba(17,19,22,.24), transparent 70%);
+    }
+    .about-year {
+      position: absolute;
+      inset: 0 0 auto;
+      color: var(--lilac-d);
+      font: 900 clamp(180px, 22vw, 340px)/.85 var(--display);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .about-drum { position: relative; z-index: 1; width: min(100%, 331px); }
 
     /* Заявка */
     .order { padding-bottom: 24px; }
@@ -456,9 +410,6 @@
     @media (min-width: 901px) {
       .mega { transform: scaleY(1.16); transform-origin: center 83%; }
     }
-    @media (max-width: 1180px) {
-      .facts li, .facts a { flex-direction: column; align-items: flex-start; }
-    }
     @media (max-width: 1070px) {
       .nav { display: none; }
       .tel { margin-left: auto; }
@@ -466,10 +417,7 @@
       .use-card h3 span { font-size: 44px; }
     }
     @media (max-width: 900px) {
-      .hero-panel { display: grid; grid-template-columns: 1.08fr 1fr; gap: 12px 20px; padding: 24px; }
-      .hero-l { grid-area: 1 / 1 / 3 / 2; align-self: center; max-width: none; }
-      .hero-pack { position: relative; inset: auto; grid-area: 1 / 2; align-self: end; width: 100%; margin-top: -12%; }
-      .hero-tags { position: relative; inset: auto; grid-area: 2 / 2; align-self: start; }
+      .hero h1 { font-size: clamp(34px, 4.5vw, 40px); }
       .tag { flex: 1; min-width: 0; padding: 9px 10px; }
       .use-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 370px); }
       .use-grid {
@@ -483,8 +431,6 @@
       }
       .use-grid::-webkit-scrollbar { display: none; }
       .use-card { scroll-snap-align: start; }
-      .about-copy, .plant { grid-column: 1 / -1; }
-      .plant { max-width: 100%; }
     }
     @media (min-width: 901px) and (max-width: 1050px) {
       .spec-head .section-title { width: 100%; font-size: min(var(--heading-size), calc(100cqi / 9.2)); }
@@ -508,7 +454,7 @@
       .hero-in { padding-top: 72px; }
       .hero .acts .btn { padding-inline: 16px; }
       .hero .acts .arr { height: 30px; flex-basis: 30px; margin-inline-end: -7px; }
-      .offer-copy, .offer-media, .use-head > div, .use-head .lead, .faq .section-title, .faq-list { grid-column: 1 / -1; }
+      .offer-copy, .offer-media, .use-head > div, .use-head .lead, .about-copy, .about-visual { grid-column: 1 / -1; }
       .offer-media img { aspect-ratio: 4 / 3; }
       .offer-media a { bottom: 12px; left: 12px; }
       .offer-facts { margin-block: 28px 22px; }
@@ -524,7 +470,8 @@
       tbody tr { display: grid; gap: 5px; padding-block: 17px; }
       tbody tr:first-child { border-top: 0; }
       tbody th, tbody .value, tbody .method { width: auto; padding: 0; text-align: left; }
-      .about-box, .od-grid, .ft-box { padding: 24px; }
+      .od-grid, .ft-box { padding: 24px; }
+      .about-drum { width: min(55%, 331px); }
       .about-list { grid-template-columns: 1fr; }
       .about-list li { padding: 10px 0; }
       .about-list li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(17,19,22,.18); }
@@ -541,14 +488,11 @@
       .mega { font-size: calc((100vw - 2 * var(--gutter)) / 2.45); }
       .mega .m3 { display: none; }
       .hero-panel { display: flex; flex-direction: column; gap: 0; margin-top: 12px; padding: 0 16px 20px; }
-      .hero-pack { align-self: flex-end; width: min(90%, 450px); margin: -11% 0 12px; }
+      .hero-pack { align-self: center; width: min(100%, 450px); margin: clamp(-56px, -11vw, -32px) 0 16px; }
       .hero-l { align-self: stretch; }
       .hero h1 { font-size: clamp(26px, 7vw, 37px); }
       .hero .acts { gap: 8px; margin-top: 20px; }
       .hero-tags { align-self: stretch; gap: 8px; margin-top: 16px; }
-      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
-      .facts li, .facts a { font-size: 13px; }
-      .facts b { font-size: clamp(26px, 7vw, 30px); }
     }
     @media (width < 560px) {
       .offer-facts { grid-template-columns: 1fr; }
@@ -579,8 +523,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; transform: none !important; scroll-behavior: auto !important; }
-      details[open] .plus { font-size: 0; }
-      details[open] .plus::after { content: "×"; font-size: 24px; }
     }
   </style>
 
@@ -622,46 +564,6 @@
     ]
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "В какой таре поставляется основа?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "В стальных бочках с массой нетто 200 или 210 кг и в еврокубах по 1000 кг. Опытные партии — в металлических вёдрах до 10 л."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Как хранить основу?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "В плотно закрытой таре, в сухом вентилируемом помещении при температуре от +5 до +30 °С. Гарантийный срок хранения — 9 месяцев со дня изготовления в невскрытой заводской упаковке."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Чем можно разбавлять основу?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Пластификаторами, рекомендованными для полиуретановых систем: сложноэфирными или фталатными. Наполнители и добавки вводят в вакуумном смесителе, все компоненты предварительно сушат до влажности не более 0,05 %."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Можно ли нагревать основу, чтобы снизить вязкость?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Нет, выше 50 °С нагревать нельзя: начнётся преждевременная полимеризация. Перед работой основу выдерживают не менее 24 часов при (20±5) °С."
-        }
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
   <a class="skip" href="#top">К&nbsp;содержанию</a>
@@ -689,9 +591,7 @@
         <div class="hero-panel">
           <img class="hero-pack" src="img/caspol-pack.webp" alt="Бочка и&nbsp;еврокуб с&nbsp;полиуретановой основой КАСПУР 3000 БАЗИС" width="1507" height="1116" fetchpriority="high">
           <div class="hero-l">
-            <p class="kick"><b>3000 БАЗИС</b><span>Для производителей 1К-составов</span></p>
             <h1 id="top-h"><span class="sr">КАСПУР 3000 БАЗИС — </span>Полиуретановая основа для герметиков, мастик и&nbsp;клеёв</h1>
-            <p class="sub">Ароматический полиуретановый преполимер на&nbsp;основе MDI — 80%-ный концентрат в&nbsp;инертном пластификаторе</p>
             <div class="acts">
               <a class="btn" href="#order" data-want="sample">Запросить образец<span class="arr" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></a>
               <a class="btn ghost" href="#order" data-want="drum">Узнать цену</a>
@@ -702,19 +602,12 @@
             <a class="tag" href="#order" data-want="cube"><b>1000&nbsp;кг</b><span>еврокуб</span></a>
           </div>
         </div>
-        <ul class="facts" aria-label="Основные характеристики">
-          <li><b>1,5–2,5&nbsp;%</b><span>изоцианатные группы, NCO</span></li>
-          <li><b>20&nbsp;000–40&nbsp;000</b><span>мПа·с, вязкость при 23&nbsp;°С</span></li>
-          <li><b>1,05–1,15</b><span>г/см³, плотность при 20&nbsp;°С</span></li>
-          <li><a href="docs/kaspur-3000-bazis-tds.pdf" target="_blank" rel="noopener"><b>PDF</b><span>техническое описание</span></a></li>
-        </ul>
       </div>
     </section>
 
     <section class="sec" id="offer" aria-labelledby="offer-h">
       <div class="wrap grid">
         <div class="offer-copy">
-          <p class="label">01 — Продукт</p>
           <h2 class="section-title" id="offer-h">Что предлагаем</h2>
           <p class="lead">КАСПУР 3000 БАЗИС — полиуретановая основа для предприятий, которые самостоятельно производят однокомпонентные влагоотверждаемые композиции</p>
           <dl class="offer-facts">
@@ -725,7 +618,7 @@
           <p class="copy offer-note">Перерабатывается на&nbsp;стандартных вакуумных смесителях</p>
         </div>
         <figure class="offer-media">
-          <img src="img/caspol-material.webp" alt="Образцы полиуретановой основы, иллюстрация" width="900" height="600" loading="lazy" decoding="async">
+          <img src="img/caspol-material.webp" alt="Образцы полиуретановой основы" width="900" height="600" loading="lazy" decoding="async">
           <a class="pill" href="#order" data-want="sample">Запросить образец <span aria-hidden="true">→</span></a>
         </figure>
       </div>
@@ -735,22 +628,21 @@
       <div class="wrap">
         <div class="grid use-head">
           <div>
-            <p class="label">02 — Применение</p>
             <h2 class="section-title" id="use-h">Для чего подходит</h2>
           </div>
           <p class="lead">Для производства однокомпонентных влагоотверждаемых полиуретановых материалов</p>
         </div>
         <div class="use-grid" tabindex="0" role="group" aria-labelledby="use-h">
           <article class="use-card">
-            <div class="use-photo"><img src="img/use-sealants.webp" alt="Нанесение полиуретанового герметика в&nbsp;шов, иллюстрация" width="800" height="1000" loading="lazy" decoding="async"></div>
+            <div class="use-photo"><img src="img/use-sealants.webp" alt="Нанесение полиуретанового герметика в&nbsp;шов" width="800" height="1000" loading="lazy" decoding="async"></div>
             <h3><span>01</span> Герметики</h3>
           </article>
           <article class="use-card">
-            <div class="use-photo"><img src="img/use-mastics.webp" alt="Слой строительной мастики на&nbsp;бетоне, иллюстрация" width="800" height="1000" loading="lazy" decoding="async"></div>
+            <div class="use-photo"><img src="img/use-mastics.webp" alt="Слой строительной мастики на&nbsp;бетоне" width="800" height="1000" loading="lazy" decoding="async"></div>
             <h3><span>02</span> Строительные мастики</h3>
           </article>
           <article class="use-card">
-            <div class="use-photo"><img src="img/use-adhesives.webp" alt="Полиуретановый клей под паркет, иллюстрация" width="800" height="1000" loading="lazy" decoding="async"></div>
+            <div class="use-photo"><img src="img/use-adhesives.webp" alt="Полиуретановый клей под паркет" width="800" height="1000" loading="lazy" decoding="async"></div>
             <h3><span>03</span> Полиуретановые клеи</h3>
           </article>
         </div>
@@ -764,11 +656,9 @@
     <section class="sec" id="spec" aria-labelledby="spec-h">
       <div class="wrap grid">
         <div class="spec-head">
-          <p class="label">03 — Характеристики</p>
           <h2 class="section-title" id="spec-h">Основные характеристики</h2>
-          <p class="standard">ТУ&nbsp;20.16.56-009-40544164-2025</p>
           <a class="btn ghost" href="docs/kaspur-3000-bazis-tds.pdf" target="_blank" rel="noopener">Скачать техническое описание, PDF</a>
-          <img class="macro" src="img/macro.webp" alt="Вязкая светло-жёлтая полиуретановая основа, визуализация" width="1500" height="844" loading="lazy" decoding="async">
+          <img class="macro" src="img/macro.webp" alt="Вязкая светло-жёлтая полиуретановая основа" width="1500" height="844" loading="lazy" decoding="async">
         </div>
         <div class="spec-data">
           <div class="table-panel">
@@ -785,20 +675,16 @@
               </tbody>
             </table>
           </div>
-          <p class="spec-note">В&nbsp;жидком виде продукт токсичен. Меры безопасности и&nbsp;первая помощь — в&nbsp;техническом описании</p>
         </div>
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-h">
-      <div class="wrap grid about-box">
+    <section class="sec about" id="about" aria-labelledby="about-h">
+      <div class="wrap grid">
         <div class="about-copy">
-          <p class="label">04 — Производитель</p>
           <h2 class="section-title" id="about-h">О&nbsp;компании Каспол</h2>
           <p>Каспол — российский производитель полиуретановых систем, клеёв и&nbsp;материалов для промышленности и&nbsp;строительства. Работаем с&nbsp;2019&nbsp;года.</p>
           <p>Разрабатываем и&nbsp;выпускаем материалы, которые помогают повышать эффективность производства наших клиентов.</p>
-          <span class="year-label">работаем с</span>
-          <strong class="number year">2019</strong>
           <ul class="about-list">
             <li>Собственное производство</li>
             <li>Техническая поддержка</li>
@@ -806,34 +692,10 @@
           </ul>
           <p class="city">Дзержинск, Нижегородская область</p>
         </div>
-        <figure class="plant">
-          <img src="img/caspol-plant.webp" alt="Участок смешения с&nbsp;закрытыми ёмкостями, иллюстрация" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption>Иллюстрация</figcaption>
+        <figure class="about-visual">
+          <span class="about-year" aria-hidden="true">2019</span>
+          <img class="about-drum" src="img/caspol-drum.webp" alt="Бочка CASPOL с&nbsp;полиуретановой основой КАСПУР 3000 БАЗИС" width="634" height="996" loading="lazy" decoding="async">
         </figure>
-      </div>
-    </section>
-
-    <section class="faq" id="faq" aria-labelledby="faq-h">
-      <div class="wrap grid">
-        <h2 class="section-title" id="faq-h">Частые вопросы</h2>
-        <div class="faq-list">
-          <details open>
-            <summary>В&nbsp;какой таре поставляется основа?<span class="plus" aria-hidden="true">+</span></summary>
-            <p>В&nbsp;стальных бочках с&nbsp;массой нетто 200 или 210&nbsp;кг и&nbsp;в&nbsp;еврокубах по&nbsp;1000&nbsp;кг. Опытные партии — в&nbsp;металлических вёдрах до&nbsp;10&nbsp;л.</p>
-          </details>
-          <details>
-            <summary>Как хранить основу?<span class="plus" aria-hidden="true">+</span></summary>
-            <p>В&nbsp;плотно закрытой таре, в&nbsp;сухом вентилируемом помещении при температуре от&nbsp;+5 до&nbsp;+30&nbsp;°С. Гарантийный срок хранения — 9&nbsp;месяцев со&nbsp;дня изготовления в&nbsp;невскрытой заводской упаковке.</p>
-          </details>
-          <details>
-            <summary>Чем можно разбавлять основу?<span class="plus" aria-hidden="true">+</span></summary>
-            <p>Пластификаторами, рекомендованными для полиуретановых систем: сложноэфирными или фталатными. Наполнители и&nbsp;добавки вводят в&nbsp;вакуумном смесителе, все компоненты предварительно сушат до&nbsp;влажности не&nbsp;более 0,05&nbsp;%.</p>
-          </details>
-          <details>
-            <summary>Можно ли нагревать основу, чтобы снизить вязкость?<span class="plus" aria-hidden="true">+</span></summary>
-            <p>Нет, выше 50&nbsp;°С нагревать нельзя: начнётся преждевременная полимеризация. Перед работой основу выдерживают не&nbsp;менее 24&nbsp;часов при (20±5)&nbsp;°С.</p>
-          </details>
-        </div>
       </div>
     </section>
 
