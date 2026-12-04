@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){var m=/[?&]smear=(photo|tone|none)\b/.exec(location.search);document.documentElement.setAttribute('data-smear',m?m[1]:'photo')})()</script>
   <title>КАСПУР 3000 БАЗИС — полиуретановая основа для герметиков, мастик и клеёв | CASPOL</title>
   <meta name="description" content="MDI-преполимер КАСПУР 3000 БАЗИС для производства однокомпонентных герметиков, мастик и клеёв. 80% концентрат, бочки 200 кг и еврокубы. Запросите образец у CASPOL">
   <!-- демо: убрать при выкладке на боевой домен -->
@@ -204,22 +205,33 @@
       overflow-wrap: anywhere;
     }
     .smear {
-      --smear: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cpath%20id%3D%22p%22%20d%3D%22M37%209C23%205%2012%2014%207%2027%201%2043%202%2062%2010%2076%2017%2089%2032%2091%2048%2088L64%2090%2081%2086C123%2088%20159%2084%20190%2088S258%2084%20294%2085%20364%2081%20398%2082L424%2077%20447%2078%20466%2074%20481%2074%20496%2069%20510%2069%20525%2064%20540%2063%20550%2059%20559%2056%20554%2055%20569%2050%20560%2049%20568%2045%20557%2045%20554%2041%20543%2042%20537%2037%20523%2038%20509%2032%20490%2033%20469%2026%20451%2027%20420%2023C377%2022%20357%2017%20319%2020S248%2015%20215%2017%20145%2013%20113%2015L99%2012%2086%2013%2069%209%2054%2012Z%22%2F%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23F8E9AC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E9C658%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22c%22%3E%3Cuse%20href%3D%22%23p%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22translate(0%2010)%22%20fill%3D%22%234A3B10%22%20opacity%3D%22.14%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22translate(0%205)%22%20fill%3D%22%23C9A440%22%2F%3E%3Cuse%20href%3D%22%23p%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20clip-path%3D%22url(%23c)%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20opacity%3D%22.7%22%20d%3D%22M18%2029C49%2011%20104%2017%20149%2020S258%2020%20353%2027C269%2025%20217%2027%20149%2025S56%2019%2018%2029Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke%3D%22%23FFFFFF%22%20opacity%3D%22.55%22%20stroke-width%3D%222.5%22%20d%3D%22M15%2034C71%2024%20113%2035%20175%2032S272%2038%20344%2035%20479%2042%20553%2045M11%2053C65%2044%20112%2052%20174%2051S275%2055%20334%2051%20469%2057%20562%2051M19%2072C67%2066%20109%2073%20172%2070S274%2075%20342%2069%20477%2070%20550%2058%22%2F%3E%3Cpath%20stroke%3D%22%23B8922F%22%20opacity%3D%22.4%22%20stroke-width%3D%222%22%20d%3D%22M12%2043C56%2034%20114%2044%20174%2040S270%2047%20341%2042%20471%2050%20558%2048M17%2063C66%2054%20112%2063%20174%2060S267%2067%20336%2061%20474%2065%20555%2055%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cpath%20fill%3D%22url(%23g)%22%20d%3D%22M572%2049Q577%2046%20582%2049L584%2050Q577%2054%20572%2052Z%20M587%2044Q591%2041%20596%2043L598%2045Q593%2047%20587%2046Z%20M585%2056Q589%2054%20592%2056L591%2058%20585%2059Z%22%2F%3E%3C%2Fsvg%3E");
+      --smear-image: url("img/smear-photo.webp");
       display: inline;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
       padding: 0 .18em;
       margin: 0 -.18em;
-      background-image: var(--smear);
+      background-image: var(--smear-image);
       background-repeat: no-repeat;
       background-size: 100% 100%;
       background-position: 0 55%;
       color: var(--ink);
-      animation: spread-smear 700ms cubic-bezier(.2,.7,.2,1) 250ms 1 both;
     }
+    html[data-smear="tone"] .smear {
+      --smear-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cpath%20id%3D%22p%22%20d%3D%22M33%2012C18%208%208%2019%205%2035S3%2071%2016%2081Q29%2093%2048%2088L72%2090%2091%2086Q152%2090%20212%2085T333%2085Q382%2081%20419%2082L446%2077%20470%2076%20494%2070%20516%2068%20538%2062%20553%2061%20571%2054%20565%2053%20593%2047%20577%2046%20587%2041%20569%2043%20555%2038%20535%2038%20508%2032%20484%2032%20453%2025Q403%2025%20358%2021T276%2019Q233%2020%20192%2016T115%2016L90%2012%2073%2014%2056%2010Z%22%2F%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23B9C1E3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A9B2DB%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23p%22%20y%3D%224%22%20fill%3D%22%2397A1D0%22%2F%3E%3Cuse%20href%3D%22%23p%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20opacity%3D%22.35%22%20d%3D%22M19%2032C59%2015%20104%2021%20148%2024S233%2024%20310%2029C241%2028%20193%2030%20147%2028S64%2023%2019%2032Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.3%22%3E%3Cpath%20stroke%3D%22%23FFFFFF%22%20d%3D%22M16%2040Q79%2029%20143%2037T277%2041T427%2044Q508%2047%20563%2047M20%2068Q78%2059%20142%2066T274%2068T417%2063Q503%2062%20552%2054%22%2F%3E%3Cpath%20stroke%3D%22%238C97C8%22%20d%3D%22M17%2053Q77%2043%20142%2051T273%2054T421%2053Q501%2054%20560%2049%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .smear {
+        background-image: linear-gradient(var(--lilac), var(--lilac)), var(--smear-image);
+        background-position: 100% 0, 0 55%;
+        background-size: 0% 100%, 100% 100%;
+        animation: spread-smear 700ms cubic-bezier(.2,.7,.2,1) 250ms 1 both;
+      }
+    }
+    html[data-smear="none"] .smear { background: none; padding: 0; margin: 0; animation: none; }
     @keyframes spread-smear {
-      from { background-size: 0% 100%; }
-      to { background-size: 100% 100%; }
+      from { background-size: 100% 100%, 100% 100%; }
+      to { background-size: 0% 100%, 100% 100%; }
     }
     .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .hero-pack {
@@ -623,7 +635,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; transform: none !important; scroll-behavior: auto !important; }
-      .smear { animation: none; }
     }
   </style>
 
