@@ -198,10 +198,28 @@
     }
     .hero-l { grid-area: 1 / 1 / 3 / 2; align-self: center; }
     .hero h1 {
-      font: 600 clamp(40px, 4.6vw, 68px)/1 var(--sans);
+      font: 600 clamp(40px, 4.6vw, 68px)/1.05 var(--sans);
       letter-spacing: -.025em;
       text-transform: uppercase;
       overflow-wrap: anywhere;
+    }
+    .smear {
+      --smear: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cpath%20id%3D%22p%22%20d%3D%22M37%209C23%205%2012%2014%207%2027%201%2043%202%2062%2010%2076%2017%2089%2032%2091%2048%2088L64%2090%2081%2086C123%2088%20159%2084%20190%2088S258%2084%20294%2085%20364%2081%20398%2082L424%2077%20447%2078%20466%2074%20481%2074%20496%2069%20510%2069%20525%2064%20540%2063%20550%2059%20559%2056%20554%2055%20569%2050%20560%2049%20568%2045%20557%2045%20554%2041%20543%2042%20537%2037%20523%2038%20509%2032%20490%2033%20469%2026%20451%2027%20420%2023C377%2022%20357%2017%20319%2020S248%2015%20215%2017%20145%2013%20113%2015L99%2012%2086%2013%2069%209%2054%2012Z%22%2F%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23F8E9AC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E9C658%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22c%22%3E%3Cuse%20href%3D%22%23p%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22translate(0%2010)%22%20fill%3D%22%234A3B10%22%20opacity%3D%22.14%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22translate(0%205)%22%20fill%3D%22%23C9A440%22%2F%3E%3Cuse%20href%3D%22%23p%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20clip-path%3D%22url(%23c)%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20opacity%3D%22.7%22%20d%3D%22M18%2029C49%2011%20104%2017%20149%2020S258%2020%20353%2027C269%2025%20217%2027%20149%2025S56%2019%2018%2029Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke%3D%22%23FFFFFF%22%20opacity%3D%22.55%22%20stroke-width%3D%222.5%22%20d%3D%22M15%2034C71%2024%20113%2035%20175%2032S272%2038%20344%2035%20479%2042%20553%2045M11%2053C65%2044%20112%2052%20174%2051S275%2055%20334%2051%20469%2057%20562%2051M19%2072C67%2066%20109%2073%20172%2070S274%2075%20342%2069%20477%2070%20550%2058%22%2F%3E%3Cpath%20stroke%3D%22%23B8922F%22%20opacity%3D%22.4%22%20stroke-width%3D%222%22%20d%3D%22M12%2043C56%2034%20114%2044%20174%2040S270%2047%20341%2042%20471%2050%20558%2048M17%2063C66%2054%20112%2063%20174%2060S267%2067%20336%2061%20474%2065%20555%2055%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cpath%20fill%3D%22url(%23g)%22%20d%3D%22M572%2049Q577%2046%20582%2049L584%2050Q577%2054%20572%2052Z%20M587%2044Q591%2041%20596%2043L598%2045Q593%2047%20587%2046Z%20M585%2056Q589%2054%20592%2056L591%2058%20585%2059Z%22%2F%3E%3C%2Fsvg%3E");
+      display: inline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      padding: 0 .18em;
+      margin: 0 -.18em;
+      background-image: var(--smear);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: 0 55%;
+      color: var(--ink);
+      animation: spread-smear 700ms cubic-bezier(.2,.7,.2,1) 250ms 1 both;
+    }
+    @keyframes spread-smear {
+      from { background-size: 0% 100%; }
+      to { background-size: 100% 100%; }
     }
     .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .hero-pack {
@@ -231,6 +249,8 @@
 
     /* Продукт */
     .offer-copy { grid-column: span 7; align-self: center; }
+    .offer-copy .lead { color: var(--ink-2); font-weight: 400; }
+    .offer-copy .lead strong { color: var(--ink); font-weight: 600; }
     .offer-media { position: relative; grid-column: 8 / -1; }
     .offer-media img, .macro { width: 100%; border-radius: var(--image-radius); object-fit: cover; }
     .offer-media img { aspect-ratio: 4 / 5; }
@@ -295,42 +315,94 @@
     tbody .value { font-size: 20px; font-weight: 600; }
     tbody .method { width: 20%; padding-left: 14px; }
     /* Производитель */
-    .about { margin-bottom: var(--section-pad); background: var(--lilac); }
-    .about-copy { grid-column: span 7; align-self: center; }
-    .about-copy .section-title { margin-bottom: 24px; }
-    .about-copy p { color: var(--ink); font-size: 19px; line-height: 1.5; }
-    .about-copy p + p { margin-top: 12px; }
-    .about-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; font-size: 17px; font-weight: 500; line-height: 1.3; }
-    .about-list li { padding-right: 12px; }
-    .about-list li + li { padding-left: 14px; border-left: 1px solid rgba(17,19,22,.18); }
-    .about-copy .city { margin-top: 20px; color: var(--ink-2); font-size: 15px; }
-    .about-visual {
+    .about {
+      padding-top: max(var(--section-pad), 156px);
+      margin-bottom: var(--section-pad);
+      background: var(--bg);
+    }
+    .about-plate {
+      --plate-pad: 48px;
+      --plate-top: 40px;
+      --plate-copy: calc((100% - 12px) * 2 / 3);
       position: relative;
       isolation: isolate;
-      display: grid;
-      grid-column: 8 / -1;
-      align-self: center;
-      justify-items: center;
-      padding-top: clamp(48px, 6.5vw, 100px);
+      overflow: visible;
+      padding: var(--plate-top) var(--plate-pad) var(--plate-pad);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+    .about-title {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(18px, 2.2vw, 32px);
+      width: var(--plate-copy);
+    }
+    .about-title h2 {
+      color: var(--ink);
+      font: 900 clamp(88px, 12vw, 190px)/.82 var(--display);
+    }
+    .about-kicker {
+      font: 600 14px/1.35 var(--sans);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .about-kicker span { display: block; }
+    .about-band {
+      margin: 18px calc(-1 * var(--plate-pad)) 0;
+      padding: 22px var(--plate-pad);
+      background: var(--brand);
+      color: var(--paper);
+    }
+    .about-band-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: var(--plate-copy);
+    }
+    .about-band-copy { font: 500 clamp(17px, 1.5vw, 22px)/1.35 var(--sans); }
+    .about-since {
+      flex: none;
+      color: rgba(255,255,255,.8);
+      font: 400 14px/1.35 ui-monospace, "SF Mono", Menlo, monospace;
+      white-space: nowrap;
+    }
+    .about-copy { width: var(--plate-copy); margin-top: 32px; }
+    .about-copy p { max-width: 34em; color: var(--ink); font-size: 19px; line-height: 1.5; }
+    .about-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+    .about-facts dt {
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ink);
+      color: var(--ink-2);
+      font: 600 12px/1.2 var(--sans);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .about-facts dd { margin-top: 14px; font: 600 19px/1.2 var(--sans); }
+    .about-facts .about-founded { font: 900 56px/.9 var(--display); }
+    .about-visual {
+      position: absolute;
+      z-index: 1;
+      inset: -132px var(--plate-pad) var(--plate-pad) auto;
+      width: min(410px, calc((100% - 2 * var(--plate-pad)) / 3 - 4px));
     }
     .about-visual::before {
       content: "";
       position: absolute;
-      inset: auto 0 -12px;
-      width: min(75%, 370px);
+      inset: auto 0 -15px;
+      width: 96%;
       height: 42px;
       margin-inline: auto;
       background: radial-gradient(ellipse, rgba(17,19,22,.24), transparent 70%);
     }
-    .about-year {
-      position: absolute;
-      inset: 0 0 auto;
-      color: var(--lilac-d);
-      font: 900 clamp(180px, 22vw, 340px)/.85 var(--display);
-      text-align: center;
-      white-space: nowrap;
+    .about-drum {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 24px 30px rgba(17,19,22,.18));
     }
-    .about-drum { position: relative; z-index: 1; width: min(100%, 331px); }
 
     /* Заявка */
     .order { padding-bottom: 24px; }
@@ -410,6 +482,13 @@
     @media (min-width: 901px) {
       .mega { transform: scaleY(1.16); transform-origin: center 83%; }
     }
+    @media (max-width: 1100px) {
+      .about-title, .about-band-inner { flex-direction: column; align-items: flex-start; }
+      .about-title { gap: 14px; }
+      .about-band-inner { gap: 10px; }
+      .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-visual { top: 0; bottom: auto; aspect-ratio: 634 / 996; translate: 0 -22%; }
+    }
     @media (max-width: 1070px) {
       .nav { display: none; }
       .tel { margin-left: auto; }
@@ -454,7 +533,7 @@
       .hero-in { padding-top: 72px; }
       .hero .acts .btn { padding-inline: 16px; }
       .hero .acts .arr { height: 30px; flex-basis: 30px; margin-inline-end: -7px; }
-      .offer-copy, .offer-media, .use-head > div, .use-head .lead, .about-copy, .about-visual { grid-column: 1 / -1; }
+      .offer-copy, .offer-media, .use-head > div, .use-head .lead { grid-column: 1 / -1; }
       .offer-media img { aspect-ratio: 4 / 3; }
       .offer-media a { bottom: 12px; left: 12px; }
       .offer-facts { margin-block: 28px 22px; }
@@ -471,10 +550,24 @@
       tbody tr:first-child { border-top: 0; }
       tbody th, tbody .value, tbody .method { width: auto; padding: 0; text-align: left; }
       .od-grid, .ft-box { padding: 24px; }
-      .about-drum { width: min(55%, 331px); }
-      .about-list { grid-template-columns: 1fr; }
-      .about-list li { padding: 10px 0; }
-      .about-list li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(17,19,22,.18); }
+      .about {
+        --drum-width: min(34vw, 220px);
+        padding-top: max(var(--section-pad), calc(var(--drum-width) * .472 + 24px));
+      }
+      .about-plate {
+        --plate-pad: 20px;
+        --plate-top: 20px;
+        --plate-copy: 100%;
+        --plate-title-size: clamp(60px, calc(18vw + 5px), 72px);
+      }
+      .about-title { gap: 0; }
+      .about-title h2 { font-size: var(--plate-title-size); }
+      .about-kicker {
+        margin-top: max(12px, calc(var(--drum-width) * 1.1 + 4px - var(--plate-top) - .82 * var(--plate-title-size)));
+      }
+      .about-band-copy { font-size: 16px; }
+      .about-visual { right: -6px; width: var(--drum-width); translate: 0 -30%; }
+      .about-visual::before { bottom: -7px; height: 24px; }
       .od-card { padding: 20px; }
       .od-two { grid-template-columns: 1fr; }
       .ft-box { grid-template-columns: 1fr; }
@@ -515,6 +608,13 @@
       .spec-head .section-title { letter-spacing: -.023em; }
       .od-phone { font-size: 28px; }
     }
+    @media (width < 360px) {
+      .about { --drum-width: 30vw; }
+      .about-plate { --plate-title-size: 60px; }
+    }
+    @media (width < 350px) {
+      .about-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); column-gap: 12px; }
+    }
     @media (width < 420px) {
       .hd-in { gap: 8px; }
       .hd .tel { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; }
@@ -523,6 +623,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; transform: none !important; scroll-behavior: auto !important; }
+      .smear { animation: none; }
     }
   </style>
 
@@ -591,7 +692,7 @@
         <div class="hero-panel">
           <img class="hero-pack" src="img/caspol-pack.webp" alt="Бочка и&nbsp;еврокуб с&nbsp;полиуретановой основой КАСПУР 3000 БАЗИС" width="1507" height="1116" fetchpriority="high">
           <div class="hero-l">
-            <h1 id="top-h"><span class="sr">КАСПУР 3000 БАЗИС — </span>Полиуретановая основа для герметиков, мастик и&nbsp;клеёв</h1>
+            <h1 id="top-h"><span class="sr">КАСПУР 3000 БАЗИС — </span>Полиуретановая основа для <span class="smear">герметиков, мастик и&nbsp;клеёв</span></h1>
             <div class="acts">
               <a class="btn" href="#order" data-want="sample">Запросить образец<span class="arr" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></a>
               <a class="btn ghost" href="#order" data-want="drum">Узнать цену</a>
@@ -609,7 +710,7 @@
       <div class="wrap grid">
         <div class="offer-copy">
           <h2 class="section-title" id="offer-h">Что предлагаем</h2>
-          <p class="lead">КАСПУР 3000 БАЗИС — полиуретановая основа для предприятий, которые самостоятельно производят однокомпонентные влагоотверждаемые композиции</p>
+          <p class="lead">КАСПУР 3000 БАЗИС — <strong>полиуретановая основа</strong> для предприятий, которые <strong>самостоятельно производят</strong> однокомпонентные влагоотверждаемые композиции</p>
           <dl class="offer-facts">
             <div><dt class="number">80&nbsp;%</dt><dd>концентрат в&nbsp;пластификаторе</dd></div>
             <div><dt class="number">MDI</dt><dd>ароматический преполимер</dd></div>
@@ -680,20 +781,27 @@
     </section>
 
     <section class="sec about" id="about" aria-labelledby="about-h">
-      <div class="wrap grid">
+      <div class="wrap about-plate">
+        <div class="about-title">
+          <h2 id="about-h"><span class="sr">О компании </span>КАСПОЛ</h2>
+          <p class="about-kicker"><span>Производитель</span><span>полиуретановых систем</span></p>
+        </div>
+        <div class="about-band">
+          <div class="about-band-inner">
+            <p class="about-band-copy">Российский производитель полиуретановых систем, клеёв и&nbsp;материалов для промышленности и&nbsp;строительства</p>
+            <p class="about-since">С&nbsp;2019&nbsp;ГОДА</p>
+          </div>
+        </div>
         <div class="about-copy">
-          <h2 class="section-title" id="about-h">О&nbsp;компании Каспол</h2>
-          <p>Каспол — российский производитель полиуретановых систем, клеёв и&nbsp;материалов для промышленности и&nbsp;строительства. Работаем с&nbsp;2019&nbsp;года.</p>
           <p>Разрабатываем и&nbsp;выпускаем материалы, которые помогают повышать эффективность производства наших клиентов.</p>
-          <ul class="about-list">
-            <li>Собственное производство</li>
-            <li>Техническая поддержка</li>
-            <li>Поставки по&nbsp;России и&nbsp;СНГ</li>
-          </ul>
-          <p class="city">Дзержинск, Нижегородская область</p>
+          <dl class="about-facts">
+            <div><dt>Основана</dt><dd class="about-founded">2019</dd></div>
+            <div><dt>Производство</dt><dd>Собственное, Дзержинск</dd></div>
+            <div><dt>Поддержка</dt><dd>Технолог поможет с&nbsp;рецептурой</dd></div>
+            <div><dt>Поставки</dt><dd>По&nbsp;России и&nbsp;СНГ</dd></div>
+          </dl>
         </div>
         <figure class="about-visual">
-          <span class="about-year" aria-hidden="true">2019</span>
           <img class="about-drum" src="img/caspol-drum.webp" alt="Бочка CASPOL с&nbsp;полиуретановой основой КАСПУР 3000 БАЗИС" width="634" height="996" loading="lazy" decoding="async">
         </figure>
       </div>
